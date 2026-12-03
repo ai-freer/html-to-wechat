@@ -82,6 +82,22 @@ dsh plugin --profile <profile> add \
 
 版本兼容、依赖、更新与验收边界见 [DeepSeek Harness 插件安装与验证](docs/deepseek-plugin-install.md)。
 
+### 作为 Antigravity 插件安装
+
+本地源码安装：
+
+```bash
+agy plugin install ./plugins/release/antigravity
+```
+
+推送到 GitHub `main` 后，也可直接从仓库子目录安装：
+
+```bash
+agy plugin install https://github.com/ai-freer/html-to-wechat/tree/main/plugins/release/antigravity
+```
+
+依赖准备（`setup.mjs`）、App/IDE/CLI 同步与独立 Skill 优先级见 [Antigravity 插件安装与验证](docs/antigravity-plugin-install.md)。
+
 ## 四种投递形态
 
 | 模式 | 目标平台 | 不装 Skill 能用吗 | 实现状态 | 设计文档 |

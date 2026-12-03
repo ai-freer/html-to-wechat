@@ -19,7 +19,7 @@ try {
   const build = spawnSync(process.execPath, [join(repo, 'scripts/build-skills.mjs'), '--out', join(temp, '_skills')], { encoding: 'utf8' });
   if (build.status !== 0) throw new Error(`Skill build failed: ${build.stderr || build.stdout}`);
   const suite = join(temp, '_skills/html-to-wechat');
-  for (const target of ['codex', 'claude', 'workbuddy', 'deepseek']) {
+  for (const target of ['codex', 'claude', 'workbuddy', 'deepseek', 'antigravity']) {
     const root = join(temp, target);
     await mkdir(join(root, 'skills'), { recursive: true });
     await cp(suite, join(root, 'skills/html-to-wechat'), { recursive: true });

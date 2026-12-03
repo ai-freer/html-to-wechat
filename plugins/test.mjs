@@ -18,7 +18,7 @@ try {
   run(process.execPath, [join(repo, 'plugins/build.mjs'), '--out', out]);
   const html = join(temp, 'example.html');
   await writeFile(html, '<html><body><main><h1>插件验证</h1><p>保留此正文。</p></main></body></html>');
-  for (const target of ['codex', 'claude', 'workbuddy', 'deepseek']) {
+  for (const target of ['codex', 'claude', 'workbuddy', 'deepseek', 'antigravity']) {
     let root = join(out, target);
     if (target === 'deepseek') {
       const packed = JSON.parse(run('npm', ['pack', '--json', '--ignore-scripts', '--pack-destination', temp], root).stdout)[0];
@@ -37,9 +37,16 @@ try {
     await verifyPackage(suite);
     for (const mode of ['01-richtext', '02-images', '03-script', '04-feishu']) await access(join(suite, 'modes', mode, 'MODE.md'));
     assert.deepEqual((await fileList(suite)).filter(file => file.endsWith('/SKILL.md')), [], 'suite must expose one skill entry');
-    const manifestPath = target === 'codex' ? 'plugin.json' : target === 'claude' ? '.claude-plugin/plugin.json' : target === 'workbuddy' ? '.workbuddy-plugin/plugin.json' : 'package.json';
+    const manifestPath = (target === 'codex' || target === 'antigravity') ? 'plugin.json' : target === 'claude' ? '.claude-plugin/plugin.json' : target === 'workbuddy' ? '.workbuddy-plugin/plugin.json' : 'package.json';
     const manifest = JSON.parse(await readFile(join(root, manifestPath), 'utf8'));
     assert.equal(manifest.name, target === 'deepseek' ? '@ai-freer/html-to-wechat' : 'html-to-wechat');
+    if (target === 'antigravity') {
+      assert.equal(manifest.$schema, 'https://antigravity.google/schemas/v1/plugin.json');
+      assert.equal(manifest.displayName, 'HTML-to-WeChat');
+      assert.equal(manifest.logo, 'assets/icon.png');
+      assert.equal(manifest.suggestedPrompts?.length, 3);
+      for (const file of [manifest.logo, 'README.md']) await access(join(root, file));
+    }
     if (target === 'deepseek') {
       // Every field the DSH bundle/manifest and market-index specs require.
       assert.equal(manifest.dsh.manifestVersion, 1);
@@ -106,4 +113,12 @@ try {
   const claude = spawnSync('claude', ['plugin', 'validate', join(out, 'claude')], { encoding: 'utf8', timeout: 30000 });
   if (!claude.error) { assert.equal(claude.status, 0, claude.stdout + claude.stderr); console.log('Claude CLI manifest validation passed'); }
   else console.log('Claude CLI unavailable; manifest validation skipped');
+  const agy = spawnSync('agy', ['plugin', 'validate', '--strict', '--json', join(out, 'antigravity')], { encoding: 'utf8', timeout: 30000 });
+  if (!agy.error) {
+    assert.equal(agy.status, 0, agy.stdout + agy.stderr);
+    const report = JSON.parse(agy.stdout);
+    assert.equal(report.components?.skills, 1);
+    assert.deepEqual(report.findings, []);
+    console.log('Antigravity CLI strict manifest validation passed');
+  } else console.log('Antigravity CLI unavailable; manifest validation skipped');
 } finally { await rm(temp, { recursive: true, force: true }); }
