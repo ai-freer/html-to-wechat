@@ -192,4 +192,4 @@ GitHub Pages 从 `main` 分支 `/web` 子目录发布。HTTPS 自动开启，Cli
 
 ## 许可证
 
-本项目采用 [MIT 许可证](LICENSE)。`examples/svg-motion/` 中的上游示例和图集预览内置的 JSZip 保留各自的许可证。
+本项目采用 [MITNC v1.0 许可证](LICENSE)（[MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)）。`examples/svg-motion/` 中的上游示例和图集预览内置的 JSZip 保留各自的许可证。

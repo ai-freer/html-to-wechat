@@ -22,6 +22,6 @@ Node.js 20.19+ and access to the npm registry. Dependencies install from bundled
 
 ## License
 
-MIT. Bundled JSZip keeps its own license.
+[MITNC v1.0](skills/html-to-wechat/LICENSE) ([MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)). Bundled JSZip keeps its own license.
 
 Source: https://github.com/ai-freer/html-to-wechat

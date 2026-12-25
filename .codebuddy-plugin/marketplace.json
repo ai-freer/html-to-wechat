@@ -11,7 +11,7 @@
       "author": { "name": "ai-freer", "url": "https://github.com/ai-freer" },
       "homepage": "https://ai-freer.github.io/html-to-wechat/",
       "repository": "https://github.com/ai-freer/html-to-wechat",
-      "license": "MIT",
+      "license": "LicenseRef-MITNC-1.0",
       "category": "productivity",
       "keywords": ["html", "wechat", "feishu", "publishing", "content"]
     }

@@ -10,7 +10,7 @@
     "modes/04-feishu/scripts"
   ],
   "files": {
-    "LICENSE": "11a8737516f2c6e477baee222a363c91466f218252d1077ac7f3a7a95df7457c",
+    "LICENSE": "edb667e3bd2584d710b825353aa1bc0f4cde77256153151b05e34bcbd1c67ba0",
     "SKILL.md": "48a9f412e2b22d710545f59d57d96d47217ec53f3ed715b3790f7b595374d246",
     "lib/render-snapshot.mjs": "32d09089724a9b0df65cd1f9264ee0d6a22d1cdcb3bc61f0b85710e82a0c2122",
     "lib/visibility.mjs": "2ba6a6036f6615e5d0da50ffe5075d91126dee8922b26930608f0240c04aa552",
