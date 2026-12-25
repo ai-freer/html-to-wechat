@@ -21,4 +21,4 @@
 
 需要 Node.js 20.19+。首次使用按**当前加载的插件副本**内 `skills/html-to-wechat/SKILL.md` 与 `scripts/setup.mjs` 从锁文件安装依赖；截图测宽另需可选浏览器模块和已有浏览器。
 
-MIT；随包 JSZip 保留其自身许可证。源码：https://github.com/ai-freer/html-to-wechat
+本插件采用 [MITNC v1.0](skills/html-to-wechat/LICENSE)（[MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)）；随包 JSZip 保留其自身许可证。源码：https://github.com/ai-freer/html-to-wechat
